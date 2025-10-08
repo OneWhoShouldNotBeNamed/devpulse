@@ -5,7 +5,7 @@ import morgan from "morgan";
 import * as dotenv from "dotenv";
 
 // import authRoutes from "./modules/auth/auth.routes";
-// import logRoutes from "./modules/logs/logs.routes";
+import logRoutes from "./modules/logs/logs.routes";
 // import metricRoutes from "./modules/metrics/metrics.routes";
 // import alertRoutes from "./modules/alerts/alerts.routes";
 
@@ -18,7 +18,7 @@ app.use(helmet());
 app.use(morgan("dev"));
 
 // app.use("/api/auth", authRoutes);
-// app.use("/api/logs", logRoutes);
+app.use("/api/logs", logRoutes);
 // app.use("/api/metrics", metricRoutes);
 // app.use("/api/alerts", alertRoutes);
 
