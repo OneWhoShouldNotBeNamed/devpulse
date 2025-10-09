@@ -6,16 +6,16 @@ datasource db {
 generator client {
   provider = "prisma-client-js"
 }
-
 model Log {
-  id         Int      @id @default(autoincrement())
-  service    String
-  endpoint   String
-  statusCode Int
-  latency    Int
-  createdAt  DateTime @default(now())
-  teamId     Int?
-  Team       Team?    @relation(fields: [teamId], references: [id])
+  id        String   @id @default(cuid())
+  level     String
+  message   String
+  source    String
+  timestamp DateTime @default(now())
+  context   Json?
+  createdAt DateTime @default(now())
+
+  Team Team[]
 }
 
 model User {
